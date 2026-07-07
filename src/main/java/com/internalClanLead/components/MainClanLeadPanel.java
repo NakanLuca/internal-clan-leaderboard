@@ -21,6 +21,8 @@ public class MainClanLeadPanel extends PluginPanel {
         testBtn.addActionListener(e -> {
             panelTitle.setText("WHOA it works!");
         });
+
+        add(mainContent, BorderLayout.NORTH);
     }
 
     // Getters and Setters.

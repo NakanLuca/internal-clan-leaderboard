@@ -42,10 +42,10 @@ public class InternalClanLeadPlugin extends Plugin
 		// TODO: fetch clan name of user
 		this.strClanName = "";
 		this.mainPanel = new MainClanLeadPanel();
-		// TODO: add an icon to the navigation button
+		// TODO: change the icon
 		BufferedImage navBtnIcon = ImageUtil.loadImageResource(
 				InternalClanLeadPlugin.class,
-				"com.internalClanLead/info.png"
+				"info.png"
 		);
 		this.navBtn = NavigationButton.builder()
 						.tooltip(strClanName + " leaderboard")
@@ -65,6 +65,15 @@ public class InternalClanLeadPlugin extends Plugin
 		clientToolbar.removeNavigation(navBtn);
 		// TODO: remove default log msgs
 		log.debug("Example stopped!");
+	}
+
+	// Fetches clan member list through the WOM API.
+	private void fetchClanMemberList(){
+
+	}
+
+	private void buildSidePanel(){
+
 	}
 
 	@Subscribe
