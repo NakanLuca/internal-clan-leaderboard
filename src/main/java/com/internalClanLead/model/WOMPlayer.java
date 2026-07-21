@@ -1,2 +1,11 @@
-package com.internalClanLead.model;public class WOMPlayer {
+package com.internalClanLead.model;
+
+import lombok.Getter;
+import lombok.Setter;
+
+// Class to contain the players information based on the WOM API response model.
+@Getter
+@Setter
+public class WOMPlayer {
+    private String displayName;
 }

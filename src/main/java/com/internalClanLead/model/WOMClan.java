@@ -10,4 +10,6 @@ public class WOMClan {
     private int id;
     private String name;
     private String clanChat;
+    //Initial instanciation to avoid null pointers when building objects from the WOM API response.
+    private WOMClanMember[] memberships = new WOMClanMember[0];
 }
