@@ -1,22 +1,22 @@
 package com.internalClanLead.api;
 
 import com.google.gson.Gson;
-import com.internalClanLead.model.WOMClan;
-import com.internalClanLead.model.WOMClanMember;
+import com.internalClanLead.model.WOM.WOMClan;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.function.Consumer;
 
 @Slf4j
 @Singleton
 public class WOMClient {
     // TODO: Fetch the clan list matching the clan name from the WOM API. -- DONE
+    // TODO: Test matching of clan.
     // TODO: Fetch the clan details matching the clan ID from the WOM API. -- DONE
+    // TODO: Test player list of clan.
 
     private final OkHttpClient httpClient;
     private final Gson gson;
@@ -52,7 +52,7 @@ public class WOMClient {
                     try(response){
                         WOMClan playerClan = handleClanDetailResponse(response);
                         if(playerClan != null)
-                            onSuccess.accept(playerClan);
+                            onSuccess.accept(playerClan); // Store the WOM clan details to access from method call.
                         else
                             onFailure.accept(new IOException("Failure in fetching the details of the clan"));
                     } catch(Exception e){
@@ -94,7 +94,7 @@ public class WOMClient {
                     try(response){
                         WOMClan[] clanList = handleClanListResponse(response);
                         if(clanList.length > 0)
-                            onSuccess.accept(clanList);
+                            onSuccess.accept(clanList);  // Store the WOM clan list to access from method call.
                         else
                             onFailure.accept(new IOException("Failure in fetching the matching clan list"));
                     } catch(Exception e){

@@ -1,4 +1,4 @@
-package com.internalClanLead.model;
+package com.internalClanLead.model.WOM;
 
 import lombok.Getter;
 import lombok.Setter;
